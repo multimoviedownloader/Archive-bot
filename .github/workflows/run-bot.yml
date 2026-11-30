@@ -10,17 +10,17 @@ on:
 
 jobs:
   run-bot:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
     timeout-minutes: 330
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Set up Python
+      - name: Set up Python 3.9
         uses: actions/setup-python@v5
         with:
-          python-version: '3.9'
+          python-version: '3.9.20'
 
       - name: Install dependencies
         run: |
@@ -48,4 +48,3 @@ jobs:
           MINS: ${{ github.event.inputs.duration_minutes }}
         run: |
           timeout "${MINS}m" python3 -u main.py || true
-          
