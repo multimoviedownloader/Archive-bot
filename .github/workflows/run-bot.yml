@@ -10,17 +10,17 @@ on:
 
 jobs:
   run-bot:
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-latest
     timeout-minutes: 330
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Set up Python 3.9
+      - name: Set up Python 3.11
         uses: actions/setup-python@v5
         with:
-          python-version: '3.9.20'
+          python-version: '3.11'
 
       - name: Install dependencies
         run: |
@@ -40,14 +40,12 @@ jobs:
           bot_token = $BOT_TOKEN
           EOF
 
-      - name: Sync Server Clock & Start Archive Bot
+      - name: Start Archive Bot
         env:
           API_ID: ${{ secrets.API_ID }}
           API_HASH: ${{ secrets.API_HASH }}
           BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
           MINS: ${{ github.event.inputs.duration_minutes }}
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ntpdate
-          sudo ntpdate -u pool.ntp.org || sudo timedatectl set-ntp true
           rm -f *.session *.session-journal
           timeout "${MINS}m" python3 -u main.py
