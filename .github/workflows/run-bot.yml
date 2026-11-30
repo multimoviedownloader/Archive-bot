@@ -27,19 +27,6 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      - name: Write config.ini from Secrets
-        env:
-          API_ID: ${{ secrets.API_ID }}
-          API_HASH: ${{ secrets.API_HASH }}
-          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
-        run: |
-          cat <<EOF > config.ini
-          [pyrogram]
-          api_id = $API_ID
-          api_hash = $API_HASH
-          bot_token = $BOT_TOKEN
-          EOF
-
       - name: Start Archive Bot
         env:
           API_ID: ${{ secrets.API_ID }}
