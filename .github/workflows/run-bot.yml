@@ -40,7 +40,7 @@ jobs:
           bot_token = $BOT_TOKEN
           EOF
 
-            - name: Sync Server Clock & Start Archive Bot
+      - name: Sync Server Clock & Start Archive Bot
         env:
           API_ID: ${{ secrets.API_ID }}
           API_HASH: ${{ secrets.API_HASH }}
